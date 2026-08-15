@@ -29,3 +29,6 @@ temp-secrets/
 HardcoreRollback_REQUIREMENTS.md
 IMPLEMENTATION_CHECKLIST.md
 PROGRESS.md
+
+# Release 产物（ZIP 上传到 GitHub Release，不随 git 提交）
+*.zip
