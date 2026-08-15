@@ -1,0 +1,31 @@
+# Build outputs
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+
+# Publish output
+publish/
+out/
+
+# Bundled restic binary (large; fetched separately)
+tools/restic.exe
+
+# Local app data / secrets (must never be committed)
+*.secret
+temp-secrets/
+
+# IDE
+.vs/
+.idea/
+.vscode/
+
+# Claude Code 本地配置（含本机代理等机器相关设置）
+.claude/
+
+# 开发过程文档（仅在本地保留，不随 git 提交）
+HardcoreRollback_REQUIREMENTS.md
+IMPLEMENTATION_CHECKLIST.md
+PROGRESS.md

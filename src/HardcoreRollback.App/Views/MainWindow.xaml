@@ -1,0 +1,93 @@
+<Window x:Class="HardcoreRollback.App.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="HardcoreRollback — Minecraft 世界备份与回档"
+        Height="520" Width="720" MinHeight="480" MinWidth="640"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Status -->
+        <Border Grid.Row="0" Background="#F3F3F3" Padding="12" CornerRadius="4" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="{Binding StatusText}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <TextBlock Margin="0,6,0,0" Foreground="#444">
+                    <Run Text="最近安全备份："/>
+                    <Run Text="{Binding LastSafeText, Mode=OneWay}" FontWeight="SemiBold"/>
+                </TextBlock>
+                <TextBlock Margin="0,2,0,0" Text="{Binding NextBackupText}" Foreground="#666"/>
+                <TextBlock Margin="0,2,0,0" Text="{Binding LastErrorText}" Foreground="#B00020" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+
+        <!-- World info -->
+        <GroupBox Grid.Row="1" Header="当前世界" Margin="0,0,0,12">
+            <Grid Margin="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="名称：" Margin="0,0,8,4"/>
+                <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding DisplayName}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,4"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="世界路径：" Margin="0,0,8,4"/>
+                <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding WorldPath}" TextWrapping="Wrap" Margin="0,0,0,4"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="repository：" Margin="0,0,8,4"/>
+                <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding RepositoryPath}" TextWrapping="Wrap"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- Settings + actions -->
+        <StackPanel Grid.Row="2" Margin="0,0,0,12">
+            <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <CheckBox Grid.Row="0" Grid.Column="0" Content="自动备份" IsChecked="{Binding AutoBackupEnabled}" VerticalAlignment="Center"/>
+                <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Margin="0,6,0,0">
+                    <TextBlock Text="备份间隔（分钟）：" VerticalAlignment="Center"/>
+                    <TextBox Width="50" Text="{Binding BackupIntervalMinutes, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal" Margin="0,6,0,0">
+                    <TextBlock Text="最多保留备份数（0=不限）：" VerticalAlignment="Center"/>
+                    <TextBox Width="60" Text="{Binding MaxSnapshotCount, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Grid.Row="3" Grid.Column="0" Orientation="Horizontal" Margin="0,6,0,0">
+                    <TextBlock Text="最大存储空间 GB（0=不限）：" VerticalAlignment="Center"/>
+                    <TextBox Width="60" Text="{Binding MaxStorageGiB, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+
+            <WrapPanel>
+                <Button Content="选择世界" Command="{Binding SelectWorldCommand}" Margin="0,0,8,8" Padding="12,6"/>
+                <Button Content="立即备份" Command="{Binding BackupNowCommand}" Margin="0,0,8,8" Padding="12,6"/>
+                <Button Content="查看历史 / 回档" Click="ViewHistory_Click" Margin="0,0,8,8" Padding="12,6"/>
+                <Button Content="保存设置" Command="{Binding SaveSettingsCommand}" Margin="0,0,8,8" Padding="12,6"/>
+                <Button Content="打开日志目录" Command="{Binding OpenLogsCommand}" Margin="0,0,8,8" Padding="12,6"/>
+            </WrapPanel>
+        </StackPanel>
+
+        <!-- Footer note -->
+        <TextBlock Grid.Row="3" Foreground="#888" FontSize="11" TextWrapping="Wrap"
+                   Text="备份使用 restic --use-fs-snapshot（Windows VSS），属于文件系统时间点快照（crash-consistent），不代表游戏逻辑 100% 一致。回档会先把快照恢复到临时目录并验证，再安全替换，并保留 rollback-old 安全副本。"/>
+    </Grid>
+</Window>
